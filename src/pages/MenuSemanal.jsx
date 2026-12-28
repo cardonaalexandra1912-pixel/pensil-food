@@ -14,7 +14,7 @@ import {
 } from '../hooks/useMenuSemanal'
 import { armarListaMercado, gruposDeCompra, textoWhatsapp } from '../utils/listaMercado'
 import { resumenDelMenu } from '../utils/nutricion'
-import { desdeISO, fechaISO, indiceEnSemana, lunesDe, sumarDias, textoSemana } from '../utils/fechas'
+import { desdeISO, fechaISO, indiceEnSemana, lunesDe, lunesPorDefecto, sumarDias, textoSemana } from '../utils/fechas'
 import AvisoSinFamilia from '../components/AvisoSinFamilia'
 import Cargando from '../components/Cargando'
 import ComidaSlot, { CATEGORIA_BEBIDAS } from '../components/ComidaSlot'
@@ -36,16 +36,17 @@ function MenuSemanal() {
   const [parametros, setParametros] = useSearchParams()
 
   // La semana se guarda en la URL (?semana=2026-11-02) para poder compartirla.
+  // Sin semana en la URL se muestra la de por defecto (el domingo, la siguiente).
   const semanaURL = parametros.get('semana')
-  const lunes = useMemo(
-    () => lunesDe(semanaURL && /^\d{4}-\d{2}-\d{2}$/.test(semanaURL) ? desdeISO(semanaURL) : new Date()),
-    [semanaURL],
-  )
+  const lunes = useMemo(() => {
+    if (!semanaURL || !/^\d{4}-\d{2}-\d{2}$/.test(semanaURL)) return lunesPorDefecto(new Date())
+    return lunesDe(desdeISO(semanaURL))
+  }, [semanaURL])
   const esSemanaActual = fechaISO(lunes) === fechaISO(lunesDe(new Date()))
 
   function irASemana(nuevoLunes) {
-    const esActual = fechaISO(nuevoLunes) === fechaISO(lunesDe(new Date()))
-    setParametros(esActual ? {} : { semana: fechaISO(nuevoLunes) })
+    const esPorDefecto = fechaISO(nuevoLunes) === fechaISO(lunesPorDefecto(new Date()))
+    setParametros(esPorDefecto ? {} : { semana: fechaISO(nuevoLunes) })
   }
 
   return (
