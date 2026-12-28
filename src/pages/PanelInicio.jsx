@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, CalendarDays, Plus, ShoppingBasket } from 'lucide-react'
-import { CATEGORIAS, MOMENTOS, iconoDeCategoria } from '../data/catalogo'
+import { CATEGORIAS, MOMENTOS, iconoDeCategoria, tieneCategoria } from '../data/catalogo'
 import { useAuth } from '../context/AuthContext'
 import { useFavoritos } from '../context/FavoritosContext'
 import { useRecetas } from '../context/RecetasContext'
@@ -248,7 +248,7 @@ function Explorar() {
       <ul className="categorias-lista">
         {CATEGORIAS.map((categoria) => {
           const Icono = iconoDeCategoria(categoria)
-          const cantidad = recetas.filter((r) => r.categoria === categoria).length
+          const cantidad = recetas.filter((r) => tieneCategoria(r, categoria)).length
           return (
             <li key={categoria}>
               <Link to={`/recetas?categoria=${encodeURIComponent(categoria)}`} className="categoria-chip">

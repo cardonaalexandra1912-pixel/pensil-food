@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowRight, Dices, Heart } from 'lucide-react'
-import { CATEGORIAS, iconoDeCategoria } from '../data/catalogo'
+import { CATEGORIAS, iconoDeCategoria, tieneCategoria } from '../data/catalogo'
 import { useFavoritos } from '../context/FavoritosContext'
 import { useRecetas } from '../context/RecetasContext'
 import Cargando from '../components/Cargando'
@@ -36,10 +36,10 @@ function Favoritos() {
     [favoritos, recetaPorId]
   )
 
-  const categorias = CATEGORIAS.filter((cat) => guardadas.some((receta) => receta.categoria === cat))
+  const categorias = CATEGORIAS.filter((cat) => guardadas.some((receta) => tieneCategoria(receta, cat)))
   // Si se quita la última receta de la categoría elegida, vuelve a «Todas».
   const categoriaVigente = categorias.includes(categoria) ? categoria : ''
-  const visibles = categoriaVigente ? guardadas.filter((r) => r.categoria === categoriaVigente) : guardadas
+  const visibles = categoriaVigente ? guardadas.filter((r) => tieneCategoria(r, categoriaVigente)) : guardadas
 
   function alternar(id) {
     if (esFavorito(id)) setQuitada(recetaPorId(id))
@@ -106,7 +106,7 @@ function Favoritos() {
                       <Icono size={18} aria-hidden="true" />
                       {cat}{' '}
                       <span className="filtro-pildora-cuenta">
-                        {guardadas.filter((r) => r.categoria === cat).length}
+                        {guardadas.filter((r) => tieneCategoria(r, cat)).length}
                       </span>
                     </button>
                   )

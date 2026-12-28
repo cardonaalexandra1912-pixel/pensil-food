@@ -1,13 +1,13 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
-import { iconoDeCategoria } from '../data/catalogo'
+import { iconoDeCategoria, tieneCategoria } from '../data/catalogo'
 import RecetaCard from './RecetaCard'
 import './SeccionCategoria.css'
 
 // Fila de recetas destacadas de una categoría, con enlace a "ver todas".
 function SeccionCategoria({ categoria, recetas, esFavorito, alFavorito }) {
   // Solo mostramos hasta 4 recetas de esta categoría en la página de inicio
-  const destacadas = recetas.filter((r) => r.categoria === categoria).slice(0, 4)
+  const destacadas = recetas.filter((r) => tieneCategoria(r, categoria)).slice(0, 4)
   if (destacadas.length === 0) return null
 
   const Icono = iconoDeCategoria(categoria)

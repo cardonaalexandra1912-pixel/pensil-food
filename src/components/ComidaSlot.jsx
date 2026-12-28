@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ChevronRight, CupSoda, Moon, Plus, Sun, Sunrise } from 'lucide-react'
-import { iconoDeCategoria } from '../data/catalogo'
+import { iconoDeCategoria, tieneCategoria } from '../data/catalogo'
 import Avatar from './Avatar'
 import './ComidaSlot.css'
 
@@ -10,7 +10,7 @@ const ICONOS_MOMENTO = { desayuno: Sunrise, almuerzo: Sun, cena: Moon }
 export const CATEGORIA_BEBIDAS = 'Jugos y Bebidas'
 
 export function esBebida(receta) {
-  return receta?.categoria === CATEGORIA_BEBIDAS
+  return tieneCategoria(receta, CATEGORIA_BEBIDAS)
 }
 
 // Una comida del menú (desayuno, almuerzo o cena de un día). Vacía, es una

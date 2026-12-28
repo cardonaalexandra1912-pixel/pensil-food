@@ -14,7 +14,7 @@ import {
   Sun,
   Trash2,
 } from 'lucide-react'
-import { iconoDeCategoria } from '../data/catalogo'
+import { categoriasDe, iconoDeCategoria } from '../data/catalogo'
 import { useAuth } from '../context/AuthContext'
 import { useFavoritos } from '../context/FavoritosContext'
 import { useRecetas } from '../context/RecetasContext'
@@ -211,10 +211,15 @@ function Receta({ receta }) {
 
           <div className="detalle-info">
             <div className="detalle-etiquetas">
-              <Link to={`/recetas?categoria=${encodeURIComponent(receta.categoria)}`} className="detalle-categoria">
-                <IconoCategoria size={18} aria-hidden="true" />
-                {receta.categoria}
-              </Link>
+              {categoriasDe(receta).map((cat) => {
+                const Icono = cat === receta.categoria ? IconoCategoria : iconoDeCategoria(cat)
+                return (
+                  <Link key={cat} to={`/recetas?categoria=${encodeURIComponent(cat)}`} className="detalle-categoria">
+                    <Icono size={18} aria-hidden="true" />
+                    {cat}
+                  </Link>
+                )
+              })}
               {esDeMiFamilia && <span className="etiqueta etiqueta-familia">Receta de {familia.nombre}</span>}
             </div>
 

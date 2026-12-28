@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowRight, Moon, Search, ShoppingBasket, Sun, Sunrise } from 'lucide-react'
-import { CATEGORIAS, iconoDeCategoria } from '../data/catalogo'
+import { CATEGORIAS, iconoDeCategoria, tieneCategoria } from '../data/catalogo'
 import { useFavoritos } from '../context/FavoritosContext'
 import { useRecetas } from '../context/RecetasContext'
 import { recetasDelMenu } from '../hooks/useMenuSemanal'
@@ -52,7 +52,7 @@ function Portada() {
         <ul className="categorias-lista">
           {CATEGORIAS.map((categoria) => {
             const Icono = iconoDeCategoria(categoria)
-            const cantidad = catalogo.filter((r) => r.categoria === categoria).length
+            const cantidad = catalogo.filter((r) => tieneCategoria(r, categoria)).length
             return (
               <li key={categoria}>
                 <Link to={`/recetas?categoria=${encodeURIComponent(categoria)}`} className="categoria-chip">

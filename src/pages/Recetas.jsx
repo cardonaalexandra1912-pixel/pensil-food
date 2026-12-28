@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Plus, Search, SearchX, SlidersHorizontal, X } from 'lucide-react'
-import { CATEGORIAS, DIFICULTADES, iconoDeCategoria } from '../data/catalogo'
+import { CATEGORIAS, DIFICULTADES, categoriasDe, iconoDeCategoria, tieneCategoria } from '../data/catalogo'
 import { useAuth } from '../context/AuthContext'
 import { useFavoritos } from '../context/FavoritosContext'
 import { useRecetas } from '../context/RecetasContext'
@@ -79,12 +79,14 @@ function Recetas() {
     )
   }, [recetas, busqueda, dificultad, tiempo, soloFamilia])
 
-  const recetasFiltradas = categoria ? sinCategoria.filter((r) => r.categoria === categoria) : sinCategoria
+  const recetasFiltradas = categoria ? sinCategoria.filter((r) => tieneCategoria(r, categoria)) : sinCategoria
 
   const conteoPorCategoria = useMemo(() => {
     const conteo = {}
     sinCategoria.forEach((receta) => {
-      conteo[receta.categoria] = (conteo[receta.categoria] || 0) + 1
+      categoriasDe(receta).forEach((cat) => {
+        conteo[cat] = (conteo[cat] || 0) + 1
+      })
     })
     return conteo
   }, [sinCategoria])

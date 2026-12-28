@@ -66,12 +66,24 @@ function resolverImagen(ruta) {
   return `${import.meta.env.BASE_URL}${ruta.replace(/^\//, '')}`
 }
 
+// ¿La receta está en esta categoría? Cuenta la principal (la del ícono y la
+// etiqueta) y las adicionales: unos pericos son Desayunos y también Huevos.
+export function tieneCategoria(receta, categoria) {
+  return receta?.categoria === categoria || (receta?.categoriasExtra ?? []).includes(categoria)
+}
+
+// Todas las categorías de una receta, la principal primero.
+export function categoriasDe(receta) {
+  return [receta.categoria, ...(receta.categoriasExtra ?? []).filter((c) => c !== receta.categoria)]
+}
+
 // Convierte una fila de public.recetas a la forma que usa toda la app.
 export function recetaDesdeDb(fila) {
   return {
     id: fila.id,
     nombre: fila.nombre,
     categoria: fila.categoria,
+    categoriasExtra: fila.categorias_extra || [],
     imagen: resolverImagen(fila.imagen),
     imagenOriginal: fila.imagen || '',
     descripcion: fila.descripcion,

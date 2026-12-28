@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Clock, Search, Trash2, X } from 'lucide-react'
-import { CATEGORIAS, iconoDeCategoria } from '../data/catalogo'
+import { CATEGORIAS, iconoDeCategoria, tieneCategoria } from '../data/catalogo'
 import { useFavoritos } from '../context/FavoritosContext'
 import { useRecetas } from '../context/RecetasContext'
 import './SelectorReceta.css'
@@ -40,7 +40,7 @@ function SelectorReceta({
   }, [])
 
   const filtros = useMemo(() => {
-    const conRecetas = CATEGORIAS.filter((categoria) => recetas.some((receta) => receta.categoria === categoria))
+    const conRecetas = CATEGORIAS.filter((categoria) => recetas.some((receta) => tieneCategoria(receta, categoria)))
     return favoritos.length > 0 ? [TODAS, FAVORITAS, ...conRecetas] : [TODAS, ...conRecetas]
   }, [recetas, favoritos])
 
@@ -50,7 +50,7 @@ function SelectorReceta({
       .filter((receta) => {
         if (busqueda) return normalizar(receta.nombre).includes(busqueda)
         if (filtro === FAVORITAS) return favoritos.includes(receta.id)
-        return filtro === TODAS || receta.categoria === filtro
+        return filtro === TODAS || tieneCategoria(receta, filtro)
       })
       .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'))
   }, [recetas, favoritos, texto, filtro])
