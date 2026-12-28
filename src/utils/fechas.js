@@ -11,6 +11,14 @@ export function lunesDe(fecha) {
   return lunes
 }
 
+// Semana que el menú muestra si no se pide otra: la que contiene la fecha,
+// salvo el domingo (todo el día), cuando ya se planea la semana siguiente.
+export function lunesPorDefecto(fecha) {
+  const lunes = lunesDe(fecha)
+  if (fecha.getDay() !== 0) return lunes
+  return sumarDias(lunes, 7)
+}
+
 export function sumarDias(fecha, dias) {
   const nueva = new Date(fecha)
   nueva.setDate(nueva.getDate() + dias)
